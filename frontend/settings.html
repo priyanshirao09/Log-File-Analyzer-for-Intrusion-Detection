@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC Intrusion Detection System - IDS Settings</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="brand-section">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>
+                </div>
+                <div class="brand-title">SOC IDS Engine</div>
+            </div>
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"/></svg>
+                    Dashboard</a></li>
+                <li class="nav-item"><a href="upload.html">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    Upload &amp; Simulate</a></li>
+                <li class="nav-item"><a href="logs.html">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Parsed Logs</a></li>
+                <li class="nav-item"><a href="threats.html">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 01.553-.894L9 2l6 3 6-3v11.382a1 1 0 01-.553.894L15 20l-6 0z"/></svg>
+                    Threat Intelligence</a></li>
+                <li class="nav-item active"><a href="settings.html">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    IDS Settings</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                SOC Dashboard
+            </div>
+        </div>
+
+        <!-- Main Settings Screen -->
+        <div class="main-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Intrusion Rule Configuration</h1>
+                    <p>Adjust threat analysis thresholds, scan bounds, rate limits, and signature sets</p>
+                </div>
+            </div>
+
+            <!-- Toast Save Indicator (hidden by default) -->
+            <div id="settings-save-toast" class="card" style="display: none; margin-bottom: 25px; border-left: 4px solid var(--severity-success); padding: 16px 20px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="badge-pulse" style="background-color: var(--severity-success);"></div>
+                    <span style="font-weight: 600; font-size: 14px;">Settings successfully saved. Log analysis metrics updated.</span>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" style="grid-template-columns: 3fr 2fr;">
+                <!-- Sliders for Threshold Rules -->
+                <div class="card">
+                    <div class="card-title">Detection Rule Threshold Limits</div>
+                    
+                    <!-- SSH Brute Force Attempts -->
+                    <div class="form-group">
+                        <label class="form-label">SSH Failed Login Tolerance</label>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Minimum failed passwords from one IP triggering SSH brute-force alarms.</div>
+                        <div class="range-slider-container">
+                            <input type="range" id="slider-ssh-bf-attempts" class="range-slider" min="2" max="20" value="5">
+                            <span id="val-ssh-bf-attempts" class="range-value">5</span>
+                        </div>
+                    </div>
+
+                    <!-- SSH Window size -->
+                    <div class="form-group">
+                        <label class="form-label">SSH Time Window Size (Minutes)</label>
+                        <div class="range-slider-container">
+                            <input type="range" id="slider-ssh-bf-window" class="range-slider" min="1" max="15" value="5">
+                            <span id="val-ssh-bf-window" class="range-value">5m</span>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-color); margin: 25px 0;"></div>
+
+                    <!-- Web Brute Force Attempts -->
+                    <div class="form-group">
+                        <label class="form-label">Web POST Login Tolerance</label>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">HTTP POST submissions to admin paths triggering web brute-force alerts.</div>
+                        <div class="range-slider-container">
+                            <input type="range" id="slider-web-bf-attempts" class="range-slider" min="3" max="30" value="10">
+                            <span id="val-web-bf-attempts" class="range-value">10</span>
+                        </div>
+                    </div>
+
+                    <!-- Web BF Window Size -->
+                    <div class="form-group">
+                        <label class="form-label">Web POST Login Time Window Size (Minutes)</label>
+                        <div class="range-slider-container">
+                            <input type="range" id="slider-web-bf-window" class="range-slider" min="1" max="10" value="3">
+                            <span id="val-web-bf-window" class="range-value">3m</span>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-color); margin: 25px 0;"></div>
+
+                    <!-- Directory Scanning Threshold -->
+                    <div class="form-group">
+                        <label class="form-label">Directory Scanning 403/404 Error Tolerance</label>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Failed directory requests triggering directory fuzzing/scanning alerts.</div>
+                        <div class="range-slider-container">
+                            <input type="range" id="slider-web-scan-threshold" class="range-slider" min="5" max="50" value="15">
+                            <span id="val-web-scan-threshold" class="range-value">15</span>
+                        </div>
+                    </div>
+
+                    <!-- Directory scan window size -->
+                    <div class="form-group">
+                        <label class="form-label">Directory Scanning Time Window Size (Minutes)</label>
+                        <div class="range-slider-container">
+                            <input type="range" id="slider-web-scan-window" class="range-slider" min="1" max="10" value="2">
+                            <span id="val-web-scan-window" class="range-value">2m</span>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-color); margin: 25px 0;"></div>
+
+                    <!-- DoS rate limits -->
+                    <div class="form-group">
+                        <label class="form-label">Denial of Service Frequency limit</label>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Max request count from a single IP within a 10s timeframe before triggering DoS alert.</div>
+                        <div class="range-slider-container">
+                            <input type="range" id="slider-dos-rate-limit" class="range-slider" min="10" max="150" value="60">
+                            <span id="val-dos-rate-limit" class="range-value">60</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button id="save-settings-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">Save IDS Config</button>
+                    </div>
+                </div>
+
+                <!-- Active Signatures checkboxes -->
+                <div class="card" style="height: fit-content;">
+                    <div class="card-title">Payload Signature Checks</div>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">Enable or disable real-time pattern checks matching URI web payloads:</p>
+
+                    <div class="switch-container">
+                        <div class="switch-label-group">
+                            <span class="switch-title">SQL Injection Check</span>
+                            <span class="switch-subtitle">Union queries, OR statements</span>
+                        </div>
+                        <label class="switch-btn">
+                            <input type="checkbox" id="check-sqli" checked disabled>
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="switch-container">
+                        <div class="switch-label-group">
+                            <span class="switch-title">Path Traversal (LFI/RFI)</span>
+                            <span class="switch-subtitle">Checking for ../, /etc/passwd</span>
+                        </div>
+                        <label class="switch-btn">
+                            <input type="checkbox" id="check-traversal" checked disabled>
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="switch-container">
+                        <div class="switch-label-group">
+                            <span class="switch-title">Cross-Site Scripting (XSS)</span>
+                            <span class="switch-subtitle">Checking for script tag, onerror</span>
+                        </div>
+                        <label class="switch-btn">
+                            <input type="checkbox" id="check-xss" checked disabled>
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="switch-container" style="border-bottom: none;">
+                        <div class="switch-label-group">
+                            <span class="switch-title">Sensitive File Probes</span>
+                            <span class="switch-subtitle">Checking for .env, .git, config</span>
+                        </div>
+                        <label class="switch-btn">
+                            <input type="checkbox" id="check-env" checked disabled>
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/settings.js"></script>
+</body>
+</html>
